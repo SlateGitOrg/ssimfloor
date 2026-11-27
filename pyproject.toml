@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ssimfloor"
+version = "0.1.0"
+description = "Per-image JPEG and WebP quality search: the smallest file whose SSIM stays above a floor."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "ssimfloor contributors" }]
+keywords = ["ssim", "jpeg", "webp", "image-compression", "automation"]
+dependencies = [
+  "Pillow>=10.1",
+  "numpy>=1.26",
+  "typer>=0.12",
+  "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ssimfloor = "ssimfloor.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ssimfloor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
